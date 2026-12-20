@@ -68,39 +68,47 @@ document.querySelectorAll("video[data-media]").forEach(async video => {
   }, { threshold: 0.2 }).observe(video);
 });
 
-// ---------- Light snowfall over the hero ----------
+// ---------- Snowfall over the hero: many small flakes in 3 depth layers ----------
 (function snow() {
   const cv = $("snow");
   if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const cx = cv.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
-  let W, H, flakes = [], running = true;
+  let W, H, flakes = [], running = true, last = 0, wind = 0;
+  // z: 0 = far (tiny, faint, slow) … 1 = near (bigger, brighter, faster)
+  const make = (y) => {
+    const z = Math.pow(Math.random(), 2.2);
+    return {
+      x: Math.random() * W, y: y ?? Math.random() * H, z,
+      r: (0.5 + z * 1.2) * dpr,
+      v: (14 + z * 46 + Math.random() * 8) * dpr,       // px per second
+      sw: (4 + z * 14) * dpr, sf: 0.4 + Math.random() * 0.9, d: Math.random() * 6.283,
+      a: 0.45 + z * 0.5
+    };
+  };
   const resize = () => {
     W = cv.width = cv.offsetWidth * dpr;
     H = cv.height = cv.offsetHeight * dpr;
-    const n = Math.round((cv.offsetWidth * cv.offsetHeight) / 9000);
-    flakes = Array.from({ length: n }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      r: (Math.random() * 1.6 + .4) * dpr,
-      v: (Math.random() * .5 + .25) * dpr,
-      d: Math.random() * Math.PI * 2,
-      a: Math.random() * .5 + .25
-    }));
+    const n = Math.min(2400, Math.round((cv.offsetWidth * cv.offsetHeight) / 550));
+    flakes = Array.from({ length: n }, () => make());
   };
   resize();
   addEventListener("resize", resize);
-  // Stop drawing when the hero is off screen
-  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) requestAnimationFrame(draw); }).observe(cv);
+  new IntersectionObserver(([e]) => { running = e.isIntersecting; if (running) { last = 0; requestAnimationFrame(draw); } }).observe(cv);
   function draw(t) {
     if (!running) return;
+    const dt = last ? Math.min((t - last) / 1000, 0.05) : 0.016; last = t;
+    wind = Math.sin(t / 7000) * 10 + Math.sin(t / 2300) * 4;          // slow gusts
     cx.clearRect(0, 0, W, H);
+    cx.fillStyle = "#fff";
     for (const f of flakes) {
-      f.y += f.v;
-      f.x += Math.sin(t / 2400 + f.d) * .3 * dpr;
-      if (f.y > H) { f.y = -4; f.x = Math.random() * W; }
+      f.y += f.v * dt;
+      f.x += (wind * (0.4 + f.z) * dpr + Math.sin(t / 1000 * f.sf + f.d) * f.sw) * dt;
+      if (f.y > H + 4) Object.assign(f, make(-4));
+      if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
       cx.globalAlpha = f.a;
-      cx.fillStyle = "#fff";
-      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
+      if (f.r < 1.1 * dpr) cx.fillRect(f.x, f.y, f.r * 1.6, f.r * 1.6);
+      else { cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill(); }
     }
     requestAnimationFrame(draw);
   }
