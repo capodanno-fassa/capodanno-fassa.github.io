@@ -12,8 +12,9 @@ const IT = {
   "nav.location": "Dove",
   "nav.info": "Info",
   "nav.dress": "Dress code",
-  "dress.eyebrow": "Dress code",
+  "dress.eyebrow": "06 · Dress code",
   "dress.title": "Elegante",
+  "dress.aria": "Abito da sera e tacchi, completo con camicia e cravatta",
 
   "hero.eyebrow": "Val di Fassa · Dolomiti · 1.500 m",
   "hero.title": "Capodanno",
@@ -22,7 +23,7 @@ const IT = {
   "cd.minutes": "Minuti",
   "cd.seconds": "Secondi",
   "cd.done": "Buon Anno 2027",
-  "hero.sub": "31 · 12 · 2026",
+  "hero.sub": "31 · 12 · 2026 &nbsp;—&nbsp; Dalle 20:00",
   "cta.evening": "La Serata",
   "cta.directions": "Indicazioni",
 
@@ -81,14 +82,16 @@ const IT = {
   "cel.after": "Dopo",
   "cel.grappa": "Grappa e amari di montagna",
 
-  "loc.eyebrow": "Dove",
+  "orbit.eyebrow": "La valle dall'alto",
+  "orbit.title": "Circondati dalle Dolomiti",
+  "loc.eyebrow": "05 · Dove",
   "loc.title": "Val di Fassa, Dolomiti",
   "loc.lede": "Trascina per guardarti intorno. Tocca il punto per le indicazioni.",
-  "loc.card": "La casa",
+  "loc.card": "La Residenza",
   "loc.reset": "Ripristina vista",
   "loc.pin": "La Residenza",
 
-  "info.eyebrow": "06 · Informazioni",
+  "info.eyebrow": "07 · Informazioni",
   "info.title": "Prima di venire",
   "info.dress": "Elegante. Black tie facoltativo, scarpe calde per uscire a mezzanotte.",
   "info.travel.h": "Come arrivare",
@@ -102,6 +105,11 @@ const IT = {
   "info.weather.h": "Meteo",
   "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto serio per i fuochi.",
 
+  "nav.pay": "Quota",
+  "pay.eyebrow": "08 · Quota",
+  "pay.title": "La tua quota",
+  "pay.lede": "Una sola quota copre cena e bevande per tutta la notte. Un clic, con qualsiasi carta o conto PayPal.",
+  "pay.btn": "Paga con PayPal",
   "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data"
 };
 

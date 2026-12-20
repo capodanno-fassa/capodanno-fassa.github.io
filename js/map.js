@@ -52,7 +52,8 @@
 
   // ---------- Hero: cinematic orbit ----------
   const heroEl = document.getElementById("heroMap");
-  if (heroEl) {
+  if (heroEl) new IntersectionObserver((entries, obs) => {
+    if (!entries[0].isIntersecting) return; obs.disconnect();
     const hero = new maplibregl.Map({
       container: heroEl, style,
       center: HOUSE, zoom: 12.2, pitch: 74, bearing: 20, maxPitch: 85,
@@ -74,7 +75,7 @@
     };
     hero.once("idle", start);
     setTimeout(start, 12000); // slow connection: show whatever has loaded
-  }
+  }, { rootMargin: "400px" }).observe(heroEl);
 
   // ---------- Location: interactive map (created when scrolled near, to save phones the work) ----------
   const locEl = document.getElementById("locMap");

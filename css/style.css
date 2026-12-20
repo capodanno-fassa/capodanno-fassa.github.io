@@ -109,6 +109,11 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: #05070d; }
 .hero-map { position: absolute; inset: 0; opacity: 0; transition: opacity 2.5s var(--ease); }
 .hero-map.ready { opacity: 1; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #05070d url(../media/hero-valley.jpg) center/cover; }
+@media (orientation: portrait) { .hero-video { background-image: url(../media/hero-valley-portrait.jpg); } }
+.orbit { position: relative; height: 85vh; height: 85svh; min-height: 480px; overflow: hidden; background: #05070d; }
+.orbit-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #000 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, #000 100%); }
+.orbit-text { position: absolute; left: var(--pad); bottom: clamp(40px, 8vh, 90px); right: var(--pad); }
 .hero-map .maplibregl-ctrl-attrib, .hero-map .maplibregl-ctrl-logo { display: none; }
 .snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-shade {
@@ -301,10 +306,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
   .pin::after, .scroll-cue span { animation: none; }
 }
 
-/* ---------- dress code ---------- */
+/* Contribution */
+.pay { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 40px; }
+.pay-amount { font-size: clamp(3rem, 8vw, 6rem); font-weight: 200; letter-spacing: -.02em; line-height: 1; }
+
+/* ---------- dress code: line drawings, no words ---------- */
 .dress { padding: clamp(60px, 8vw, 120px) var(--pad); max-width: 1200px; margin: 0 auto; text-align: center; }
 .dress .section-head h2 { font-family: var(--serif); font-weight: 300; }
-.dress-figures { display: flex; justify-content: center; }
+.dress-figures { display: flex; justify-content: center; gap: clamp(10px, 6vw, 80px); }
 .dress-figures img { width: min(520px, 86vw); height: auto; opacity: .95; }
 
 /* ---------- page-wide background snow (behind everything) ---------- */
