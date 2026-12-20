@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=20261220b">
 </head>
 <body>
 <!-- Test copy: not the public page. Ship = copy these files to the repo root. -->
@@ -54,7 +54,7 @@
 
 <!-- ============ HERO: drone video + countdown ============ -->
 <header class="hero" id="top">
-  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-valley.jpg" aria-hidden="true">
+  <video class="hero-video" id="heroVideo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" autoplay muted loop playsinline preload="auto" poster="media/hero-valley.jpg" aria-hidden="true">
     <source src="media/hero-valley-portrait.webm" type="video/webm" media="(orientation: portrait)">
     <source src="media/hero-valley-portrait.mp4" type="video/mp4" media="(orientation: portrait)">
     <source src="media/hero-valley.webm" type="video/webm">
@@ -271,8 +271,8 @@
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/main.js"></script>
-<script src="js/map.js"></script>
+<script src="js/i18n.js?v=20261220b"></script>
+<script src="js/main.js?v=20261220b"></script>
+<script src="js/map.js?v=20261220b"></script>
 </body>
 </html>
