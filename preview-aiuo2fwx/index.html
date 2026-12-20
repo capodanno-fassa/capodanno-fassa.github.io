@@ -55,9 +55,12 @@
 <!-- ============ HERO: drone video + countdown ============ -->
 <header class="hero" id="top">
   <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-valley.jpg" aria-hidden="true">
+    <source src="media/hero-valley-portrait.webm" type="video/webm" media="(orientation: portrait)">
+    <source src="media/hero-valley-portrait.mp4" type="video/mp4" media="(orientation: portrait)">
     <source src="media/hero-valley.webm" type="video/webm">
     <source src="media/hero-valley.mp4" type="video/mp4">
   </video>
+  <script>if (matchMedia("(orientation: portrait)").matches) document.getElementById("heroVideo").poster = "media/hero-valley-portrait.jpg";</script>
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
   <div class="hero-shade"></div>
 
