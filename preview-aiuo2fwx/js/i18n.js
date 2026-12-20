@@ -82,6 +82,8 @@ const IT = {
   "cel.after": "Dopo",
   "cel.grappa": "Grappa e amari di montagna",
 
+  "orbit.eyebrow": "La valle dall'alto",
+  "orbit.title": "Circondati dalle Dolomiti",
   "loc.eyebrow": "05 · Dove",
   "loc.title": "Val di Fassa, Dolomiti",
   "loc.lede": "Trascina per guardarti intorno. Tocca il punto per le indicazioni.",

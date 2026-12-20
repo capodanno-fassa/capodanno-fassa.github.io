@@ -52,9 +52,12 @@
   </div>
 </nav>
 
-<!-- ============ HERO: 3D valley + countdown ============ -->
+<!-- ============ HERO: drone video + countdown ============ -->
 <header class="hero" id="top">
-  <div class="hero-map" id="heroMap" aria-hidden="true"></div>
+  <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/hero-valley.jpg" aria-hidden="true">
+    <source src="media/hero-valley.webm" type="video/webm">
+    <source src="media/hero-valley.mp4" type="video/mp4">
+  </video>
   <canvas class="snow" id="snow" aria-hidden="true"></canvas>
   <div class="hero-shade"></div>
 
@@ -180,6 +183,16 @@
         <li><span data-i18n="cel.midnight">Midnight</span><b>Champagne Brut</b></li>
         <li><span data-i18n="cel.after">After</span><b data-i18n="cel.grappa">Grappa & mountain amari</b></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ============ VALLEY: cinematic 3D orbit (was the hero) ============ -->
+  <section class="orbit" id="valley" aria-label="Val di Fassa in 3D">
+    <div class="hero-map" id="heroMap" aria-hidden="true"></div>
+    <div class="orbit-shade"></div>
+    <div class="orbit-text reveal">
+      <p class="eyebrow" data-i18n="orbit.eyebrow">The valley from above</p>
+      <h2 data-i18n="orbit.title">Surrounded by the Dolomites</h2>
     </div>
   </section>
 
