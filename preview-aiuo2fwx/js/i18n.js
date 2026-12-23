@@ -8,7 +8,6 @@ const IT = {
   "nav.residence": "La Residenza",
   "nav.evening": "La Serata",
   "nav.location": "Dove",
-  "nav.info": "Info",
   "nav.dress": "Dress code",
   "dress.eyebrow": "04 · Dress code",
   "dress.title": "Elegante",
@@ -21,7 +20,7 @@ const IT = {
   "cd.minutes": "Minuti",
   "cd.seconds": "Secondi",
   "cd.done": "Buon Anno 2027",
-  "hero.sub": "31 · 12 · 2026 &nbsp;—&nbsp; Dalle 20:00",
+  "hero.sub": "31 · 12 · 2026 &nbsp;—&nbsp; Dalle 18:00",
   "cta.evening": "La Serata",
   "cta.directions": "Indicazioni",
 
@@ -36,6 +35,7 @@ const IT = {
   "res.eyebrow": "01 · La Residenza",
   "res.title": "Una casa tra le montagne",
   "res.text": "Legno antico, pietra e luce calda. Una cucina aperta, un lungo tavolo accanto alla parete di tronchi, una stufa bianca e un soppalco sotto le travi.",
+  "res.stay": "Potete fermarvi a dormire. I letti sono limitati: una volta esauriti, portate un materasso gonfiabile.",
   "res.gallery": "Guarda la galleria",
 
   "ph.house": "La residenza · sera",
@@ -53,6 +53,7 @@ const IT = {
 
   "eve.eyebrow": "02 · La Serata",
   "eve.title": "Il programma",
+  "eve.aperitivo.p": "Dalle 18:00.",
   "eve.dinner.h": "Cena",
   "eve.dinner.p": "Piatto principale, dolce e vino.",
   "eve.midnight.h": "Mezzanotte",
@@ -61,7 +62,7 @@ const IT = {
   "eve.day2.p": "Sci, slittino o una passeggiata. Poi di nuovo a cena.",
 
   "nav.pay": "Contributi",
-  "pay.eyebrow": "06 · Contributi",
+  "pay.eyebrow": "05 · Contributi",
   "pay.title": "La parte di ognuno",
   "pay.lede": "Cibo, bevande e decorazioni sono uno sforzo comune. Se vi sembra di aver messo poco, potete aggiungere qui la vostra parte. È una divisione delle spese, non un biglietto.",
   "pay.soon": "In arrivo",
@@ -72,6 +73,7 @@ const IT = {
   "loc.eyebrow": "03 · Dove",
   "loc.title": "Val di Fassa, Dolomiti",
   "loc.lede": "Trascina per guardarti intorno. Tocca il punto per le indicazioni.",
+  "loc.note": "I posti auto presso la casa sono limitati, quindi ci organizzeremo insieme. Sono obbligatori pneumatici invernali o catene a bordo.",
   "loc.card": "La Residenza",
   "loc.reset": "Ripristina vista",
   "loc.pin": "La Residenza",
@@ -84,22 +86,6 @@ const IT = {
   "wx.rain": "Pioggia",
   "wx.snow": "Neve",
   "wx.storm": "Temporale",
-
-  "info.eyebrow": "05 · Informazioni",
-  "info.title": "Prima di venire",
-  "info.dress": "Elegante. Black tie facoltativo, scarpe calde per uscire a mezzanotte.",
-  "info.arrive.h": "Arrivo",
-  "info.arrive": "Vi aspettiamo dalle 18:00 del 31 dicembre.",
-  "info.travel.h": "Come arrivare",
-  "info.travel": "In inverno sulle strade di montagna del Trentino sono obbligatori pneumatici invernali o catene a bordo. Se nevica, partite con anticipo.",
-  "info.parking.h": "Parcheggio",
-  "info.parking": "Si può parcheggiare presso la casa. I posti sono limitati, quindi ci organizzeremo insieme.",
-  "info.stay.h": "Pernottamento",
-  "info.stay": "Potete fermarvi a dormire in casa. I letti sono limitati: una volta esauriti, portate un materasso gonfiabile.",
-  "info.contact.h": "Contatti",
-  "info.contact": "Per qualsiasi domanda, scrivete nella chat di gruppo in cui avete ricevuto questo link.",
-  "info.weather.h": "Meteo",
-  "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto pesante.",
 
   "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data · Meteo: <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo.com</a>"
 };
