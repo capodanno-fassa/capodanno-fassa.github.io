@@ -4,7 +4,7 @@
 // eur: null = not bought yet, shown last without a figure.
 // Public repo: first names only.
 const CONTRIBUTIONS = [
-  { name: "Sara", en: "Decorations", it: "Decorazioni", eur: 48.86 },
+  { name: "Sara", en: "Decorations", it: "Decorazioni", eur: 50 },
   { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: 60 },
 ];
 
