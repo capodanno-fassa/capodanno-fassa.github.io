@@ -68,10 +68,13 @@ document.querySelectorAll("video[data-media]").forEach(async video => {
   }, { threshold: 0.2 }).observe(video);
 });
 
+// Computers with system animations turned off still get snow, only slower and without gusts
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0.5 : 1;
+
 // ---------- Snowfall over the hero: many small flakes in 3 depth layers ----------
 (function snow() {
   const cv = $("snow");
-  if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!cv) return;
   const cx = cv.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
   let W, H, flakes = [], running = true, last = 0, wind = 0;
@@ -98,12 +101,12 @@ document.querySelectorAll("video[data-media]").forEach(async video => {
   function draw(t) {
     if (!running) return;
     const dt = last ? Math.min((t - last) / 1000, 0.05) : 0.016; last = t;
-    wind = Math.sin(t / 7000) * 10 + Math.sin(t / 2300) * 4;          // slow gusts
+    wind = CALM < 1 ? 0 : Math.sin(t / 7000) * 10 + Math.sin(t / 2300) * 4;          // slow gusts
     cx.clearRect(0, 0, W, H);
     cx.fillStyle = "#fff";
     for (const f of flakes) {
-      f.y += f.v * dt;
-      f.x += (wind * (0.4 + f.z) * dpr + Math.sin(t / 1000 * f.sf + f.d) * f.sw) * dt;
+      f.y += f.v * CALM * dt;
+      f.x += (wind * (0.4 + f.z) * dpr + Math.sin(t / 1000 * f.sf + f.d) * f.sw * CALM) * dt;
       if (f.y > H + 4) Object.assign(f, make(-4));
       if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
       cx.globalAlpha = f.a;
@@ -117,7 +120,7 @@ document.querySelectorAll("video[data-media]").forEach(async video => {
 // ---------- Slow background snow over the whole page ----------
 (function bgSnow() {
   const cv = $("snowBg");
-  if (!cv || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!cv) return;
   const cx = cv.getContext("2d");
   const dpr = Math.min(devicePixelRatio || 1, 2);
   let W = 0, H, flakes = [];
@@ -142,8 +145,8 @@ document.querySelectorAll("video[data-media]").forEach(async video => {
       cx.clearRect(0, 0, W, H);
       cx.fillStyle = "#fff";
       for (const f of flakes) {
-        f.y += f.v;
-        f.x += Math.sin(t / 3200 + f.d) * .2 * dpr;
+        f.y += f.v * CALM;
+        f.x += Math.sin(t / 3200 + f.d) * .2 * dpr * CALM;
         if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
         cx.globalAlpha = f.a;
         cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.283); cx.fill();
