@@ -215,16 +215,14 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
 .section-head { margin-bottom: clamp(40px, 6vw, 70px); }
 .timeline { list-style: none; border-top: 1px solid var(--line); }
 .timeline li {
-  display: grid; grid-template-columns: 160px 90px 1fr; gap: 20px; align-items: baseline;
+  display: grid; grid-template-columns: 160px 1fr; gap: 20px; align-items: baseline;
   padding: 30px 0; border-bottom: 1px solid var(--line);
 }
-.timeline .t { font-variant-numeric: tabular-nums; font-size: .9rem; letter-spacing: .12em; color: var(--muted); }
 .timeline .clock { font-size: 1.5rem; font-weight: 200; font-variant-numeric: tabular-nums; }
 .timeline p { color: var(--muted); margin-top: 6px; }
-.timeline .highlight .t, .timeline .highlight .clock, .timeline .highlight h3 { color: var(--gold); }
+.timeline .highlight .clock, .timeline .highlight h3 { color: var(--gold); }
 @media (max-width: 640px) {
-  .timeline li { grid-template-columns: 1fr auto; gap: 6px 16px; }
-  .timeline li > div { grid-column: 1 / -1; }
+  .timeline li { grid-template-columns: 84px 1fr; gap: 16px; }
 }
 
 /* ---------- dinner (full-bleed video feature) ---------- */
