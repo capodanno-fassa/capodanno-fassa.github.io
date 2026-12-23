@@ -105,6 +105,13 @@ const IT = {
   "info.weather.h": "Meteo",
   "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto pesante.",
 
+  "nav.pay": "Contributi",
+  "pay.eyebrow": "Contributi",
+  "pay.title": "La parte di ognuno",
+  "pay.lede": "Cibo, bevande e decorazioni sono uno sforzo comune. Se vi sembra di aver messo poco, potete aggiungere qui la vostra parte. È una divisione delle spese, non un biglietto.",
+  "pay.soon": "In arrivo",
+  "pay.btn": "Paga con PayPal",
+
   "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data"
 };
 
