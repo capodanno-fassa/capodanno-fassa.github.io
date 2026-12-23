@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="css/style.css?v=20261223-wx3">
+<link rel="stylesheet" href="css/style.css?v=20261223-noinfo">
 </head>
 <body>
 <!--
@@ -46,7 +46,6 @@
     <a href="#evening" data-i18n="nav.evening">The Evening</a>
     <a href="#location" data-i18n="nav.location">Location</a>
     <a href="#dress" data-i18n="nav.dress">Dress code</a>
-    <a href="#info" data-i18n="nav.info">Info</a>
     <a href="#contribute" data-i18n="nav.pay">Contribution</a>
   </div>
   <div class="nav-right">
@@ -106,6 +105,7 @@
       <p class="eyebrow" data-i18n="res.eyebrow">The Residence</p>
       <h2 data-i18n="res.title">A house in the mountains</h2>
       <p data-i18n="res.text">Old timber, stone and warm light. An open kitchen, a long table beside a log wall, a white stove, and a loft under the beams.</p>
+      <p data-i18n="res.stay">You are welcome to stay the night. Beds are limited: once they are taken, please bring an inflatable mattress.</p>
       <a class="btn btn-ghost" href="#gallery" data-i18n="res.gallery">View gallery</a>
     </div>
   </section>
@@ -127,7 +127,7 @@
       <h2 data-i18n="eve.title">The programme</h2>
     </div>
     <ol class="timeline">
-      <li class="reveal"><span class="clock">31.12</span><div><h3>Aperitivo</h3></div></li>
+      <li class="reveal"><span class="clock">31.12</span><div><h3>Aperitivo</h3><p data-i18n="eve.aperitivo.p">From 18:00.</p></div></li>
       <li class="reveal"><span class="clock"></span><div><h3 data-i18n="eve.dinner.h">Dinner</h3><p data-i18n="eve.dinner.p">Main course, dessert and wine.</p></div></li>
       <li class="reveal highlight"><span class="clock">00:00</span><div><h3 data-i18n="eve.midnight.h">Midnight</h3><p data-i18n="eve.midnight.p">A toast with bubbles, and a small fireworks show.</p></div></li>
       <li class="reveal"><span class="clock">01.01</span><div><h3 data-i18n="eve.day2.h">Day two</h3><p data-i18n="eve.day2.p">Skis, sleds or a slow walk. Then dinner again.</p></div></li>
@@ -163,6 +163,7 @@
       </div>
       <button class="map-reset" id="mapReset" type="button" data-i18n="loc.reset">Reset view</button>
     </div>
+    <p class="loc-note reveal" data-i18n="loc.note">Parking at the house is limited, so we will arrange it together. Winter tyres or snow chains on board are required.</p>
   </section>
 
   <!-- ============ WEATHER: live forecast as icons (js/weather.js) ============ -->
@@ -201,22 +202,6 @@
     </div>
   </section>
 
-  <!-- ============ INFO ============ -->
-  <section class="info" id="info">
-    <div class="section-head reveal">
-      <p class="eyebrow" data-i18n="info.eyebrow">Information</p>
-      <h2 data-i18n="info.title">Before you come</h2>
-    </div>
-    <div class="info-grid">
-      <div class="info-item reveal"><h3 data-i18n="info.arrive.h">Arrival</h3><p data-i18n="info.arrive">Join us from 18:00 on 31 December.</p></div>
-      <div class="info-item reveal"><h3 data-i18n="info.travel.h">Getting there</h3><p data-i18n="info.travel">Winter tyres or snow chains on board are required on mountain roads in Trentino in winter. Allow extra time if it snows.</p></div>
-      <div class="info-item reveal"><h3 data-i18n="info.parking.h">Parking</h3><p data-i18n="info.parking">You can park at the house. Space is limited, so we will arrange it together.</p></div>
-      <div class="info-item reveal"><h3 data-i18n="info.stay.h">Staying over</h3><p data-i18n="info.stay">You are welcome to sleep at the house. Beds are limited: once they are taken, please bring an inflatable mattress.</p></div>
-      <div class="info-item reveal"><h3 data-i18n="info.contact.h">Contact</h3><p data-i18n="info.contact">For any question, write in the group chat where you received this link.</p></div>
-      <div class="info-item reveal"><h3 data-i18n="info.weather.h">Weather</h3><p data-i18n="info.weather">Expect well below zero after dark. Bring a proper coat.</p></div>
-    </div>
-  </section>
-
   <!-- ============ CONTRIBUTION (list and PayPal link: js/contribute.js) ============ -->
   <section class="contribute" id="contribute">
     <div class="section-head reveal">
@@ -243,7 +228,7 @@
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="js/i18n.js?v=20261223-wx3"></script>
+<script src="js/i18n.js?v=20261223-noinfo"></script>
 <script src="js/main.js?v=20261223-wx3"></script>
 <script src="js/contribute.js?v=20261223-list"></script>
 <script src="js/weather.js?v=20261223-wx"></script>
