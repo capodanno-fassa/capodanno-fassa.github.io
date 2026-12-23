@@ -4,7 +4,7 @@
 // eur: null = not bought yet, shown last without a figure.
 // Public repo: first names only.
 const CONTRIBUTIONS = [
-  { name: "Sara", en: "Decorations", it: "Decorazioni", eur: null },
+  { name: "Sara", en: "Decorations", it: "Decorazioni", eur: 48.86 },
   { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: 60 },
 ];
 
@@ -15,6 +15,12 @@ const STOPS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 6
 
 (function contribute() {
   const list = $("contribList"), range = $("payRange"), amount = $("payAmount"), btn = $("payBtn");
+
+  // Whole euros stay short (60); cents get two digits, with a comma in Italian
+  const money = eur => {
+    const s = Number.isInteger(eur) ? String(eur) : eur.toFixed(2);
+    return "€ " + (I18N.lang === "it" ? s.replace(".", ",") : s);
+  };
 
   function renderList() {
     const rows = [...CONTRIBUTIONS].sort((a, b) => (b.eur ?? -1) - (a.eur ?? -1));
@@ -27,7 +33,7 @@ const STOPS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 6
       };
       cell("who", c.name);
       cell("what", I18N.lang === "it" ? c.it : c.en);
-      cell("eur", c.eur == null ? I18N.t("pay.soon", "To come") : "€ " + c.eur);
+      cell("eur", c.eur == null ? I18N.t("pay.soon", "To come") : money(c.eur));
       if (c.eur == null) li.classList.add("soon");
       return li;
     }));
