@@ -287,7 +287,6 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .snow, .snow-bg { display: none; }
   .pin::after, .scroll-cue span { animation: none; }
 }
 
