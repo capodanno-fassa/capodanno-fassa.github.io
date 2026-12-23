@@ -10,7 +10,7 @@ const IT = {
   "nav.location": "Dove",
   "nav.info": "Info",
   "nav.dress": "Dress code",
-  "dress.eyebrow": "05 · Dress code",
+  "dress.eyebrow": "04 · Dress code",
   "dress.title": "Elegante",
   "dress.aria": "Abito da sera e tacchi, completo con camicia e cravatta",
 
@@ -61,7 +61,7 @@ const IT = {
   "eve.day2.p": "Sci, slittino o una passeggiata. Poi di nuovo a cena.",
 
   "nav.pay": "Contributi",
-  "pay.eyebrow": "03 · Contributi",
+  "pay.eyebrow": "06 · Contributi",
   "pay.title": "La parte di ognuno",
   "pay.lede": "Cibo, bevande e decorazioni sono uno sforzo comune. Se vi sembra di aver messo poco, potete aggiungere qui la vostra parte. È una divisione delle spese, non un biglietto.",
   "pay.soon": "In arrivo",
@@ -69,7 +69,7 @@ const IT = {
 
   "orbit.eyebrow": "La valle dall'alto",
   "orbit.title": "Circondati dalle Dolomiti",
-  "loc.eyebrow": "04 · Dove",
+  "loc.eyebrow": "03 · Dove",
   "loc.title": "Val di Fassa, Dolomiti",
   "loc.lede": "Trascina per guardarti intorno. Tocca il punto per le indicazioni.",
   "loc.card": "La Residenza",
@@ -85,7 +85,7 @@ const IT = {
   "wx.snow": "Neve",
   "wx.storm": "Temporale",
 
-  "info.eyebrow": "06 · Informazioni",
+  "info.eyebrow": "05 · Informazioni",
   "info.title": "Prima di venire",
   "info.dress": "Elegante. Black tie facoltativo, scarpe calde per uscire a mezzanotte.",
   "info.arrive.h": "Arrivo",

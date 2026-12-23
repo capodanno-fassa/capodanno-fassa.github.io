@@ -68,6 +68,15 @@ const IT = {
   "loc.reset": "Ripristina vista",
   "loc.pin": "La Residenza",
 
+  "wx.eyebrow": "Previsioni",
+  "wx.clear": "Sereno",
+  "wx.partly": "Parzialmente nuvoloso",
+  "wx.cloudy": "Nuvoloso",
+  "wx.fog": "Nebbia",
+  "wx.rain": "Pioggia",
+  "wx.snow": "Neve",
+  "wx.storm": "Temporale",
+
   "info.eyebrow": "Informazioni",
   "info.title": "Prima di venire",
   "info.arrive.h": "Arrivo",
@@ -90,7 +99,7 @@ const IT = {
   "pay.soon": "In arrivo",
   "pay.btn": "Paga con PayPal",
 
-  "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data"
+  "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data · Meteo: <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo.com</a>"
 };
 
 window.I18N = (function () {

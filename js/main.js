@@ -36,6 +36,9 @@ links.addEventListener("click", e => {
   if (e.target.tagName === "A") { links.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
 });
 
+// ---------- No page zoom on iPhone, which ignores the viewport setting (the maps handle their own pinch) ----------
+addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+
 // ---------- Reveal elements as they scroll into view ----------
 const revealer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealer.unobserve(e.target); } });
