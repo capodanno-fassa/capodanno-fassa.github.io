@@ -4,6 +4,8 @@
 // eur: null = not bought yet, shown last without a figure.
 // Public repo: first names only.
 const CONTRIBUTIONS = [
+  { name: "Sara", en: "Decorations", it: "Decorazioni", eur: null },
+  { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: null },
 ];
 
 const PAYPAL = "https://paypal.me/lorenzotomaselli";

@@ -3,15 +3,9 @@
 // One line per person. The page sorts them, highest amount first.
 // eur: null = not bought yet, shown last without a figure.
 // Public repo: first names only.
-// SAMPLE DATA, invented people and amounts, only to judge the look.
-// Remove or replace with the real entries before shipping to the public page.
 const CONTRIBUTIONS = [
-  { name: "Cometa", en: "Meat, cheese and everything for the main course", it: "Carne, formaggi e tutto per il piatto principale", eur: 180 },
-  { name: "Fiocco", en: "Wine and bubbles", it: "Vino e bollicine", eur: 95 },
-  { name: "Lanterna", en: "Plates, glasses, candles, table decorations and the lights for the terrace", it: "Piatti, bicchieri, candele, decorazioni per la tavola e luci per la terrazza", eur: 50 },
-  { name: "Abete", en: "Dessert", it: "Dolce", eur: 24 },
-  { name: "Brina", en: "Ice and lemons", it: "Ghiaccio e limoni", eur: 8 },
-  { name: "Scintilla", en: "Fireworks", it: "Fuochi d'artificio", eur: null },
+  { name: "Sara", en: "Decorations", it: "Decorazioni", eur: null },
+  { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: null },
 ];
 
 const PAYPAL = "https://paypal.me/lorenzotomaselli";
