@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <!-- Private event: ask search engines not to list it -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#000000">
@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="css/style.css?v=20261223-snow">
+<link rel="stylesheet" href="css/style.css?v=20261223-wx2">
 </head>
 <body>
 <!-- Test copy: not the public page. Ship = copy these files to the repo root. -->
@@ -200,6 +200,28 @@
     </div>
   </section>
 
+  <!-- ============ WEATHER: live forecast as icons (js/weather.js) ============ -->
+  <section class="weather" id="weather">
+    <p class="eyebrow reveal" data-i18n="wx.eyebrow">The forecast</p>
+    <div class="wx-days reveal">
+      <div class="wx-day" data-day="2026-12-30">
+        <div class="wx-icon"></div>
+        <p class="wx-temp"><span class="wx-max"></span><span class="wx-min"></span></p>
+        <p class="wx-date">30.12</p>
+      </div>
+      <div class="wx-day wx-main" data-day="2026-12-31">
+        <div class="wx-icon"></div>
+        <p class="wx-temp"><span class="wx-max"></span><span class="wx-min"></span></p>
+        <p class="wx-date">31.12</p>
+      </div>
+      <div class="wx-day" data-day="2027-01-01">
+        <div class="wx-icon"></div>
+        <p class="wx-temp"><span class="wx-max"></span><span class="wx-min"></span></p>
+        <p class="wx-date">01.01</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ DRESS CODE: shown, not told ============ -->
   <section class="dress" id="dress">
     <div class="section-head reveal">
@@ -234,13 +256,14 @@
 
 <footer class="footer">
   <p>31 · 12 · 2026 &nbsp;·&nbsp; Val di Fassa</p>
-  <p class="credits" data-i18n="footer.credits">Map imagery: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a> (contains modified Copernicus Sentinel data 2024) · Terrain: Mapzen / AWS Open Data</p>
+  <p class="credits" data-i18n="footer.credits">Map imagery: <a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless by EOX</a> (contains modified Copernicus Sentinel data 2024) · Terrain: Mapzen / AWS Open Data · Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a></p>
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="js/i18n.js?v=20261223-eve2"></script>
-<script src="js/main.js?v=20261223-snow"></script>
+<script src="js/i18n.js?v=20261223-wx"></script>
+<script src="js/main.js?v=20261223-wx2"></script>
 <script src="js/contribute.js?v=20261223-list"></script>
+<script src="js/weather.js?v=20261223-wx"></script>
 <script src="js/map.js?v=20261220d"></script>
 </body>
 </html>

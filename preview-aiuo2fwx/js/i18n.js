@@ -76,6 +76,15 @@ const IT = {
   "loc.reset": "Ripristina vista",
   "loc.pin": "La Residenza",
 
+  "wx.eyebrow": "Previsioni",
+  "wx.clear": "Sereno",
+  "wx.partly": "Parzialmente nuvoloso",
+  "wx.cloudy": "Nuvoloso",
+  "wx.fog": "Nebbia",
+  "wx.rain": "Pioggia",
+  "wx.snow": "Neve",
+  "wx.storm": "Temporale",
+
   "info.eyebrow": "06 · Informazioni",
   "info.title": "Prima di venire",
   "info.dress": "Elegante. Black tie facoltativo, scarpe calde per uscire a mezzanotte.",
@@ -92,7 +101,7 @@ const IT = {
   "info.weather.h": "Meteo",
   "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto pesante.",
 
-  "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data"
+  "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data · Meteo: <a href=\"https://open-meteo.com\" target=\"_blank\" rel=\"noopener\">Open-Meteo.com</a>"
 };
 
 window.I18N = (function () {
