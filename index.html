@@ -42,6 +42,7 @@
     <span>NYE<b>·</b>FASSA</span>
   </a>
   <div class="nav-links" id="navLinks">
+    <a href="#residence" data-i18n="nav.residence">The Residence</a>
     <a href="#evening" data-i18n="nav.evening">The Evening</a>
     <a href="#location" data-i18n="nav.location">Location</a>
     <a href="#dress" data-i18n="nav.dress">Dress code</a>
@@ -94,6 +95,30 @@
 </header>
 
 <main>
+
+  <!-- ============ THE RESIDENCE ============ -->
+  <section class="panel" id="residence">
+    <div class="panel-media">
+      <!-- Media slots: put the file in media/ with this name and it appears; until then a placeholder shows -->
+      <img data-media src="media/house-hero.jpg" alt="The living space in the evening: a long table by the log wall, the white stove, and a loft under the beams" data-i18n-alt="alt.house" data-ph="ph.house" data-placeholder="The residence · evening">
+    </div>
+    <div class="panel-text reveal">
+      <p class="eyebrow" data-i18n="res.eyebrow">The Residence</p>
+      <h2 data-i18n="res.title">A house in the mountains</h2>
+      <p data-i18n="res.text">Old timber, stone and warm light. An open kitchen, a long table beside a log wall, a white stove, and a loft under the beams.</p>
+      <a class="btn btn-ghost" href="#gallery" data-i18n="res.gallery">View gallery</a>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery" aria-label="Gallery">
+    <div class="gallery-track">
+      <figure><img data-media src="media/gallery-1.jpg" alt="A long wooden table and bench beside the log wall, in warm light" data-i18n-alt="alt.g1" data-ph="ph.g1" data-placeholder="The long table" loading="lazy"></figure>
+      <figure><img data-media src="media/gallery-2.jpg?v=2" alt="The dark kitchen with its island and stools" data-i18n-alt="alt.g2" data-ph="ph.g2" data-placeholder="The kitchen" loading="lazy"></figure>
+      <figure><img data-media src="media/gallery-3.jpg?v=2" alt="The loft shelves under lit wooden beams" data-i18n-alt="alt.g3" data-ph="ph.g3" data-placeholder="The loft" loading="lazy"></figure>
+      <figure><img data-media src="media/gallery-4.jpg?v=2" alt="Forest and snowy peaks in the last sunlight" data-i18n-alt="alt.g4" data-ph="ph.g4" data-placeholder="Last light on the peaks" loading="lazy"></figure>
+      <figure><img data-media src="media/gallery-5.jpg?v=2" alt="Rocky peaks with snow above chalets" data-i18n-alt="alt.g5" data-ph="ph.g5" data-placeholder="Snow on the peaks" loading="lazy"></figure>
+    </div>
+  </section>
 
   <!-- ============ THE EVENING (order only; midnight is the one fixed time) ============ -->
   <section class="evening" id="evening">
@@ -196,7 +221,7 @@
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="js/i18n.js?v=20261223-eve3"></script>
+<script src="js/i18n.js?v=20261223-house"></script>
 <script src="js/main.js?v=20261220d"></script>
 <script src="js/contribute.js?v=20261223-pay"></script>
 <script src="js/map.js?v=20261220d"></script>

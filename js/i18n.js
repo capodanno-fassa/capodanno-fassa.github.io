@@ -32,18 +32,23 @@ const IT = {
   "stat.marmo.num": "3.343<small>m</small>",
   "stat.marmo": "Marmolada, a 12 km",
 
-  "res.eyebrow": "01 · La Residenza",
+  "res.eyebrow": "La Residenza",
   "res.title": "Una casa tra le montagne",
-  "res.text": "Legno, pietra e vetro, a pochi minuti dalle piste e circondata dalle cime delle Dolomiti. Stanze calde, il fuoco che scoppietta e una terrazza che guarda la valle.",
+  "res.text": "Legno antico, pietra e luce calda. Una cucina aperta, un lungo tavolo accanto alla parete di tronchi, una stufa bianca e un soppalco sotto le travi.",
   "res.gallery": "Guarda la galleria",
 
-  "ph.house": "La residenza · esterno di notte",
-  "ph.g1": "Soggiorno · camino",
-  "ph.g2": "La vista dalla terrazza",
-  "ph.g3": "Luci di Natale",
-  "ph.g4": "Neve in valle",
-  "ph.g5": "Sala da pranzo",
-  "ph.g6": "Il tramonto sulle cime",
+  "ph.house": "La residenza · sera",
+  "ph.g1": "Il lungo tavolo",
+  "ph.g2": "La cucina",
+  "ph.g3": "Il soppalco",
+  "ph.g4": "Ultima luce sulle cime",
+  "ph.g5": "Neve sulle cime",
+  "alt.house": "La zona giorno di sera: un lungo tavolo accanto alla parete di tronchi, la stufa bianca e il soppalco sotto le travi",
+  "alt.g1": "Un lungo tavolo di legno con panca accanto alla parete di tronchi, in luce calda",
+  "alt.g2": "La cucina scura con isola e sgabelli",
+  "alt.g3": "Le mensole del soppalco sotto le travi illuminate",
+  "alt.g4": "Bosco e cime innevate nell'ultima luce",
+  "alt.g5": "Cime rocciose con neve sopra gli chalet",
 
   "eve.eyebrow": "La Serata",
   "eve.title": "Il programma",
@@ -116,6 +121,7 @@ window.I18N = (function () {
     document.documentElement.lang = l;
     document.title = t("meta.title", enTitle);
     nodes.forEach(render);
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => { el._enAlt ??= el.alt; el.alt = t(el.dataset.i18nAlt, el._enAlt); });
     document.querySelectorAll(".lang [data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
     document.dispatchEvent(new CustomEvent("langchange", { detail: l }));
   }
