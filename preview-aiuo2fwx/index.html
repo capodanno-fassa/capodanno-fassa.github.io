@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="css/style.css?v=20261223b">
+<link rel="stylesheet" href="css/style.css?v=20261223-eve2">
 </head>
 <body>
 <!-- Test copy: not the public page. Ship = copy these files to the repo root. -->
@@ -46,7 +46,6 @@
   <div class="nav-links" id="navLinks">
     <a href="#residence" data-i18n="nav.residence">The Residence</a>
     <a href="#evening" data-i18n="nav.evening">The Evening</a>
-    <a href="#dinner" data-i18n="nav.dinner">Dinner</a>
     <a href="#contribute" data-i18n="nav.pay">Contribution</a>
     <a href="#location" data-i18n="nav.location">Location</a>
     <a href="#dress" data-i18n="nav.dress">Dress code</a>
@@ -147,30 +146,16 @@
     </div>
     <ol class="timeline">
       <li class="reveal"><span class="clock">31.12</span><div><h3>Aperitivo</h3></div></li>
-      <li class="reveal"><span class="clock"></span><div><h3 data-i18n="eve.dinner.h">Dinner</h3></div></li>
-      <li class="reveal highlight"><span class="clock">00:00</span><div><h3 data-i18n="eve.midnight.h">Midnight</h3><p data-i18n="eve.midnight.p">A toast, and a small fireworks show.</p></div></li>
+      <li class="reveal"><span class="clock"></span><div><h3 data-i18n="eve.dinner.h">Dinner</h3><p data-i18n="eve.dinner.p">Main course, dessert and wine.</p></div></li>
+      <li class="reveal highlight"><span class="clock">00:00</span><div><h3 data-i18n="eve.midnight.h">Midnight</h3><p data-i18n="eve.midnight.p">A toast with bubbles, and a small fireworks show.</p></div></li>
       <li class="reveal"><span class="clock">01.01</span><div><h3 data-i18n="eve.day2.h">Day two</h3><p data-i18n="eve.day2.p">Skis, sleds or a slow walk. Then dinner again.</p></div></li>
     </ol>
-  </section>
-
-  <!-- ============ DINNER ============ -->
-  <section class="dinner" id="dinner">
-    <div class="section-head reveal">
-      <p class="eyebrow" data-i18n="din.eyebrow">03 · Dinner</p>
-      <h2 data-i18n="din.title">At the table</h2>
-    </div>
-    <ol class="courses reveal">
-      <li>Aperitivo</li>
-      <li data-i18n="din.main">Main course</li>
-      <li data-i18n="din.dessert">Dessert</li>
-    </ol>
-    <p class="drinks reveal"><em data-i18n="din.drinks">Wine with dinner, bubbles at midnight.</em></p>
   </section>
 
   <!-- ============ CONTRIBUTION (list and PayPal link: js/contribute.js) ============ -->
   <section class="contribute" id="contribute">
     <div class="section-head reveal">
-      <p class="eyebrow" data-i18n="pay.eyebrow">04 · Contribution</p>
+      <p class="eyebrow" data-i18n="pay.eyebrow">03 · Contribution</p>
       <h2 data-i18n="pay.title">Everyone's part</h2>
       <p class="lede" data-i18n="pay.lede">Food, drinks and decorations are a shared effort. If you feel you have put in too little, you can add your part here. It is a share of the costs, not a ticket.</p>
     </div>
@@ -198,7 +183,7 @@
   <!-- ============ LOCATION: interactive 3D map ============ -->
   <section class="location" id="location">
     <div class="section-head reveal">
-      <p class="eyebrow" data-i18n="loc.eyebrow">05 · Location</p>
+      <p class="eyebrow" data-i18n="loc.eyebrow">04 · Location</p>
       <h2 data-i18n="loc.title">Val di Fassa, Dolomites</h2>
       <p class="lede" data-i18n="loc.lede">Drag to look around. Tap the pin for directions.</p>
     </div>
@@ -219,7 +204,7 @@
   <!-- ============ DRESS CODE: shown, not told ============ -->
   <section class="dress" id="dress">
     <div class="section-head reveal">
-      <p class="eyebrow" data-i18n="dress.eyebrow">06 · Dress code</p>
+      <p class="eyebrow" data-i18n="dress.eyebrow">05 · Dress code</p>
       <h2 data-i18n="dress.title">Elegant</h2>
     </div>
     <div class="dress-figures reveal">
@@ -233,7 +218,7 @@
   <!-- ============ PRACTICAL INFO ============ -->
   <section class="info" id="info">
     <div class="section-head reveal">
-      <p class="eyebrow" data-i18n="info.eyebrow">07 · Information</p>
+      <p class="eyebrow" data-i18n="info.eyebrow">06 · Information</p>
       <h2 data-i18n="info.title">Before you come</h2>
     </div>
     <div class="info-grid">
@@ -254,7 +239,7 @@
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="js/i18n.js?v=20261223-eve"></script>
+<script src="js/i18n.js?v=20261223-eve2"></script>
 <script src="js/main.js?v=20261220d"></script>
 <script src="js/contribute.js?v=20261223-eve"></script>
 <script src="js/map.js?v=20261220d"></script>
