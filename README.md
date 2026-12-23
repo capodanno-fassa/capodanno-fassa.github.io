@@ -1,6 +1,6 @@
 # NYE Party 2026 → 2027 · Val di Fassa
 
-Static site, no build step. Hosted free on GitHub Pages: https://bapsespace.github.io/nye-party/
+Static site, no build step. Hosted free on GitHub Pages: https://capodanno-fassa.github.io/
 
 ## Files
 - `index.html`: all content (sections: hero countdown, residence, gallery, evening timeline, dinner, cellar, location map, info)
