@@ -5,7 +5,7 @@
 // Public repo: first names only.
 const CONTRIBUTIONS = [
   { name: "Sara", en: "Decorations", it: "Decorazioni", eur: null },
-  { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: null },
+  { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: 60 },
 ];
 
 const PAYPAL = "https://paypal.me/lorenzotomaselli";
