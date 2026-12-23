@@ -90,19 +90,20 @@ const IT = {
   "loc.reset": "Ripristina vista",
   "loc.pin": "La Residenza",
 
-  "info.eyebrow": "06 · Informazioni",
+  "info.eyebrow": "Informazioni",
   "info.title": "Prima di venire",
-  "info.dress": "Elegante. Black tie facoltativo, scarpe calde per uscire a mezzanotte.",
+  "info.arrive.h": "Arrivo",
+  "info.arrive": "Vi aspettiamo dalle 18:00 del 31 dicembre.",
   "info.travel.h": "Come arrivare",
   "info.travel": "In inverno sulle strade di montagna del Trentino sono obbligatori pneumatici invernali o catene a bordo. Se nevica, partite con anticipo.",
   "info.parking.h": "Parcheggio",
-  "info.parking": "[Dettagli parcheggio]",
+  "info.parking": "Si può parcheggiare presso la casa. I posti sono limitati, quindi ci organizzeremo insieme.",
   "info.stay.h": "Pernottamento",
-  "info.stay": "[Dove dormire]",
+  "info.stay": "Potete fermarvi a dormire in casa. I letti sono limitati: una volta esauriti, portate un materasso gonfiabile.",
   "info.contact.h": "Contatti",
-  "info.contact": "[Nome · telefono / WhatsApp]",
+  "info.contact": "Per qualsiasi domanda, scrivete nella chat di gruppo in cui avete ricevuto questo link.",
   "info.weather.h": "Meteo",
-  "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto serio per i fuochi.",
+  "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto pesante.",
 
   "footer.credits": "Immagini della mappa: <a href=\"https://s2maps.eu\" target=\"_blank\" rel=\"noopener\">Sentinel-2 cloudless di EOX</a> (contiene dati Copernicus Sentinel 2024 modificati) · Rilievo: Mapzen / AWS Open Data"
 };

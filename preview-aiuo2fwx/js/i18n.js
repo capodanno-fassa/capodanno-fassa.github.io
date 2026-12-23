@@ -105,7 +105,7 @@ const IT = {
   "info.contact.h": "Contatti",
   "info.contact": "Per qualsiasi domanda, scrivete nella chat di gruppo in cui avete ricevuto questo link.",
   "info.weather.h": "Meteo",
-  "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto serio per i fuochi.",
+  "info.weather": "Dopo il tramonto si scende ben sotto lo zero. Portate un cappotto pesante.",
 
   "nav.pay": "Quota",
   "pay.eyebrow": "08 · Quota",
