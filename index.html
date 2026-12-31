@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="css/style.css?v=20261231-total">
+<link rel="stylesheet" href="css/style.css?v=20261231-beds4">
 </head>
 <body>
 <!--
@@ -118,6 +118,32 @@
       <figure><img data-media src="media/gallery-4.jpg?v=2" alt="Forest and snowy peaks in the last sunlight" data-i18n-alt="alt.g4" data-ph="ph.g4" data-placeholder="Last light on the peaks" loading="lazy"></figure>
       <figure><img data-media src="media/gallery-5.jpg?v=2" alt="Rocky peaks with snow above chalets" data-i18n-alt="alt.g5" data-ph="ph.g5" data-placeholder="Snow on the peaks" loading="lazy"></figure>
     </div>
+  </section>
+
+  <!-- ============ BEDS: floor plan and who sleeps where (list: js/beds.js) ============ -->
+  <section class="beds" id="beds">
+    <div class="section-head reveal">
+      <p class="eyebrow" data-i18n="beds.eyebrow">Staying over</p>
+      <h2 data-i18n="beds.title">Who sleeps where</h2>
+      <p class="lede" id="bedsTell" data-i18n="beds.lede">The house, floor by floor. To take a free place, tell Lorenzo.</p>
+      <p class="lede" id="bedsHow" data-i18n="beds.how" hidden>First come, first served. Tap a free place and add your name.</p>
+    </div>
+    <div class="bed-plan" id="bedPlan"></div>
+    <p class="bed-free reveal" id="bedFree" hidden><span data-i18n="beds.total">Places still free</span><span class="num"></span></p>
+    <ul class="bed-list reveal" id="bedList"></ul>
+    <dialog class="bed-dialog" id="bedDialog" aria-labelledby="bedDlgName">
+      <button type="button" class="bed-close" id="bedClose" aria-label="Close">×</button>
+      <p class="eyebrow" id="bedDlgWhere"></p>
+      <h2 id="bedDlgName"></h2>
+      <p class="bed-who" id="bedDlgWho"></p>
+      <form id="bedForm">
+        <p class="bed-label" id="bedPick" data-i18n="beds.name">Who are you?</p>
+        <div class="bed-names" id="bedNames" role="group" aria-labelledby="bedPick"></div>
+        <button class="btn btn-solid" id="bedGo" data-i18n="beds.go">Reserve</button>
+      </form>
+      <p class="bed-msg" id="bedMsg" role="status"></p>
+      <div class="bed-mine" id="bedMine"></div>
+    </dialog>
   </section>
 
   <!-- ============ THE EVENING (order only; midnight is the one fixed time) ============ -->
@@ -229,9 +255,10 @@
 </footer>
 
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="js/i18n.js?v=20261231-total"></script>
+<script src="js/i18n.js?v=20261231-beds4"></script>
 <script src="js/main.js?v=20261223-wx3"></script>
 <script src="js/contribute.js?v=20261231-lorenzo255"></script>
+<script src="js/beds.js?v=20261231-beds4"></script>
 <script src="js/weather.js?v=20261223-wx"></script>
 <script src="js/map.js?v=20261220d"></script>
 </body>
