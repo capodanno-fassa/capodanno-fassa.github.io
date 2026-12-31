@@ -2,7 +2,10 @@
 
 // Address of the reservation script (a Google Sheet of Lorenzo's, "Deploy > Web app", ends in /exec).
 // Empty = the plan only shows the places, nobody can reserve.
-const RESERVE_URL = "";
+const RESERVE_URL = "https://chan-messaging-sensitivity-occurring.trycloudflare.com/exec";
+
+// Guests who can reserve. The same list is in the reservation server (server.py), which has the last word.
+const INVITED = ["Damiano", "Davide", "Dennis", "Eleonora", "Jasmine", "Martina", "Nicole"];
 
 // One entry per sleeping place. Guests' names come from the sheet, not from here.
 // names: fixed guests. free: places for guests, as [min, max] ([0, 0] = none). The max must match PLACES in the script.
@@ -166,8 +169,8 @@ const COUCH = [[[133,80],[308,113],[275,288],[98,255]], [[318,50],[495,83],[462,
   }
 
   // ---------- Reservations ----------
-  const dlg = $("bedDialog"), form = $("bedForm"), input = $("bedName"), msg = $("bedMsg"), go = $("bedGo"), mineBox = $("bedMine");
-  let place = null, busy = false;
+  const dlg = $("bedDialog"), form = $("bedForm"), namesBox = $("bedNames"), msg = $("bedMsg"), go = $("bedGo"), mineBox = $("bedMine");
+  let place = null, busy = false, chosen = null;
   // Keys of the reservations made on this device, so the same person can cancel them
   let mine = [];
   try { mine = JSON.parse(localStorage.getItem("beds")) || []; } catch (e) {}
@@ -186,8 +189,8 @@ const COUCH = [[[133,80],[308,113],[275,288],[98,255]], [[318,50],[495,83],[462,
   }
   const ERR = {
     full: ["beds.e.full", "Someone was faster: this place is now taken."],
-    twice: ["beds.e.twice", "This name already has a place. Add an initial if you are someone else."],
-    name: ["beds.e.name", "Please write a first name, letters only."],
+    twice: ["beds.e.twice", "This name already has a place."],
+    name: ["beds.e.name", "Choose your name first."],
     net: ["beds.e.net", "That did not go through. Please try again."],
   };
   const say = (k, good) => { msg.textContent = good || (k ? I18N.t(...(ERR[k] || ERR.net)) : ""); msg.classList.toggle("bad", !!k); };
@@ -197,7 +200,19 @@ const COUCH = [[[133,80],[308,113],[275,288],[98,255]], [[318,50],[495,83],[462,
     $("bedDlgName").textContent = name;
     $("bedDlgWhere").textContent = [where, note].filter(Boolean).join(" · ");
     $("bedDlgWho").textContent = [guests(place).join(I18N.t("beds.and", " & ")), free ? freeText(place) : I18N.t("beds.full", "Full")].filter(Boolean).join(" · ");
-    form.hidden = !free;
+    // Names that already have a place cannot be picked again
+    const placed = Object.values(taken).flat(), open = INVITED.filter(n => !placed.includes(n));
+    if (!open.includes(chosen)) chosen = null;
+    form.hidden = !free || !open.length;
+    namesBox.replaceChildren(...open.map(n => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = n; b.setAttribute("aria-pressed", n === chosen);
+      b.addEventListener("click", () => {
+        chosen = n; say("");
+        namesBox.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      });
+      return b;
+    }));
     const here = mine.filter(m => m.place === place.id && (taken[m.place] || []).includes(m.name));
     mineBox.replaceChildren(...here.map(m => {
       const p = document.createElement("p"), b = document.createElement("button");
@@ -220,14 +235,14 @@ const COUCH = [[[133,80],[308,113],[275,288],[98,255]], [[318,50],[495,83],[462,
     busy = false; go.disabled = false; dlg.classList.remove("busy");
     render(); fill();
   }
-  function openDialog(b) { place = b; say(""); input.value = ""; fill(); dlg.showModal(); }
+  function openDialog(b) { place = b; say(""); chosen = null; fill(); dlg.showModal(); }
   form.addEventListener("submit", e => {
     e.preventDefault();
-    const name = input.value.trim().replace(/\s+/g, " "), at = place.id;
+    const name = chosen, at = place.id;
     if (!name) return say("name");
     send({ action: "reserve", place: at, name }, a => {
       mine.push({ place: at, name, key: a.key }); saveMine();
-      input.value = ""; say("", I18N.t("beds.done", "Reserved. Good night, {n}.").replace("{n}", name));
+      say("", I18N.t("beds.done", "Reserved. Good night, {n}.").replace("{n}", name));
     });
   });
   $("bedClose").addEventListener("click", () => dlg.close());

@@ -430,12 +430,13 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
 .bed-dialog h2 { font-size: 2.4rem; margin: 10px 0 6px; }
 .bed-who { color: var(--muted); margin-bottom: 26px; }
 .bed-close { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; background: none; border: 0; color: var(--muted); font: 200 1.9rem/1 var(--sans); cursor: pointer; }
-.bed-dialog label { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
-.bed-dialog input { width: 100%; height: 52px; margin: 6px 0 22px; background: none; color: var(--white); border: 0; border-bottom: 1px solid var(--muted); border-radius: 0; font: 300 1.4rem var(--sans); outline: none; }
-.bed-dialog input:focus { border-color: var(--gold); }
+.bed-label { font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.bed-names { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 26px; }
+.bed-names button { height: 44px; padding: 0 16px; background: none; color: var(--white); border: 1px solid rgba(255,255,255,.35); border-radius: 22px; font: 400 .95rem var(--sans); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.bed-names button:hover { border-color: var(--gold); }
+.bed-names button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--black); font-weight: 500; }
 .bed-dialog .btn { width: 100%; cursor: pointer; font-family: var(--sans); }
 .bed-dialog.busy .btn { opacity: .5; }
-.bed-hint { margin-top: 14px; font-size: .8rem; color: var(--muted); }
 .bed-msg { margin-top: 14px; color: var(--gold); }
 .bed-msg:empty { display: none; }
 .bed-msg.bad { color: #f0a08c; }
