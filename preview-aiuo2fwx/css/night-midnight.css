@@ -1,0 +1,16 @@
+/* NYE · Val di Fassa: the midnight show (js/night-midnight.js) */
+#nightMidnight { background: #000; }
+.mn { position: absolute; inset: 0; overflow: hidden; background: #000; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.mn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mn-lit { opacity: 0; will-change: opacity; }
+.mn-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 30%, #fff 0%, #ffedc8 28%, rgba(224, 168, 80, .55) 62%, rgba(120, 70, 20, .25) 100%); }
+
+.mn-text { position: absolute; left: 0; right: 0; top: 47%; transform: translateY(-50%); text-align: center; pointer-events: none; }
+.mn-text::before { content: ""; position: absolute; inset: -12% 0; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); }
+.mn-wish { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.1; color: #f3e3c3; text-shadow: 0 0 24px rgba(0, 0, 0, .8); opacity: 0; }
+.mn-year { display: flex; justify-content: center; font-weight: 200; font-size: min(38vw, 34vh, 20rem); line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; text-shadow: 0 0 40px rgba(0, 0, 0, .55); opacity: 0; }
+.mn-year span { display: block; width: .6em; }
+.mn-roll { position: relative; height: 1em; overflow: hidden; }
+.mn-roll i { position: absolute; inset: 0; font-style: normal; }
+.mn-place { margin-top: 10px; padding-left: .32em; font-size: .75rem; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: #fff; text-shadow: 0 0 10px #000, 0 0 22px #000; opacity: 0; }
+@media (orientation: portrait) { .mn-text { top: 49%; } .mn-place { font-size: .68rem; letter-spacing: .24em; padding-left: .24em; } }

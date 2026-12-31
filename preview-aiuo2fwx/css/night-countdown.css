@@ -1,0 +1,78 @@
+/* The last hour (js/night-countdown.js) */
+.ncd { position: absolute; inset: 0; overflow: hidden; background: #000; color: var(--white); }
+.ncd-sky, .ncd-dark, .ncd-snow, .ncd-out { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ncd-sky {
+  background: url(../media/hero-valley.jpg?v=20261223a) center/cover; will-change: transform;
+  transform: scale(1.02); transition: transform 40s linear;
+}
+@media (orientation: portrait) { .ncd-sky { background-image: url(../media/hero-valley-portrait.jpg?v=20261223b); } }
+.ncd-dark {
+  background: radial-gradient(ellipse at center, rgba(3,6,14,.35), #03060e 105%), #03060e;
+  opacity: .66; transition: opacity 3s var(--ease);
+}
+.ncd[data-stage="ten"] .ncd-sky { transform: scale(1.14); }
+.ncd[data-stage="ten"] .ncd-dark { opacity: .84; }
+.ncd[data-stage="minute"] .ncd-dark { opacity: .94; background: #000; }
+.ncd[data-stage="final"] .ncd-dark { opacity: 1; background: #000; transition-duration: .8s; }
+.ncd-out { background: #000; opacity: 0; }
+
+.ncd-num { display: block; font-weight: 200; line-height: .8; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.ncd-label { font-size: .66rem; font-weight: 500; letter-spacing: .32em; padding-left: .32em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.ncd .eyebrow { text-align: center; padding-left: .32em; }
+
+/* Wide screens: minutes : seconds, the year line underneath */
+.ncd-clock, .ncd-minute, .ncd-final { position: absolute; inset: 0; transition: opacity .7s var(--ease), visibility .7s; }
+.ncd-clock {
+  --size: min(29vw, 52vh);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-content: center; align-items: start;
+  padding: 70px var(--pad) 30px;
+}
+.ncd-title { grid-column: 1 / -1; margin-bottom: clamp(26px, 7vh, 70px); }
+.ncd-unit { display: flex; flex-direction: column; gap: clamp(16px, 3.4vh, 34px); align-items: center; }
+.ncd-min { justify-self: end; } .ncd-sec { justify-self: start; }
+.ncd-clock .ncd-num, .ncd-colon { font-size: var(--size); transition: color 2s var(--ease); }
+.ncd-colon { font-weight: 200; line-height: .72; color: rgba(255,255,255,.35); padding: 0 .04em; }
+.ncd-year {
+  grid-column: 1 / -1; justify-self: center; width: min(860px, 100%); margin-top: clamp(24px, 7vh, 70px);
+  display: flex; align-items: center; gap: 20px; font-size: .8rem; letter-spacing: .2em; font-variant-numeric: tabular-nums;
+}
+.ncd-year span:first-child { color: rgba(255,255,255,.6); } .ncd-year span:last-child { color: var(--gold); }
+.ncd-line { --gone: 0; position: relative; flex: 1; height: 1px; background: rgba(255,255,255,.22); }
+.ncd-left { position: absolute; right: 0; top: 0; height: 1px; width: calc((1 - var(--gone)) * 100%); background: var(--gold); }
+.ncd-tip { position: absolute; left: calc(var(--gone) * 100%); top: -3px; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 14px 3px rgba(217,195,154,.65); }
+
+/* Last 10 minutes: darker, the seconds turn gold */
+.ncd[data-stage="ten"] .ncd-sec .ncd-num { color: var(--gold); }
+.ncd[data-stage="ten"] .ncd-left { height: 2px; }
+
+/* Phones: minutes over seconds, the year line between them */
+@media (orientation: portrait) {
+  .ncd-clock { --size: min(62vw, 33vh); grid-template-columns: 1fr; justify-items: center; padding: 70px 24px 24px; }
+  .ncd-colon { display: none; }
+  .ncd-min, .ncd-sec { justify-self: center; }
+  .ncd-title { margin-bottom: 5vh; }
+  .ncd-min { order: 1; flex-direction: column-reverse; } .ncd-title { order: 0; } .ncd-year { order: 2; margin: 5vh 0; } .ncd-sec { order: 3; }
+  .ncd-unit { gap: 2.6vh; }
+}
+
+/* Last minute: seconds only, inside a ring that empties */
+.ncd-minute { --ring: min(88vw, 78vh); display: grid; place-items: center; }
+.ncd-minute > * { grid-area: 1 / 1; }
+.ncd-minute svg { width: var(--ring); height: var(--ring); transform: rotate(-90deg); overflow: visible; }
+.ncd-minute circle { fill: none; stroke-width: .35; }
+.ncd-track { stroke: rgba(255,255,255,.14); }
+.ncd-ring { stroke: var(--gold); stroke-width: .7 !important; stroke-linecap: round; filter: drop-shadow(0 0 1.6px rgba(217,195,154,.7)); }
+.ncd-minute .ncd-num { font-size: calc(var(--ring) * .56); }
+.ncd-minute .eyebrow { transform: translateY(calc(var(--ring) * -.335)); }
+
+/* Last 10 seconds: one numeral fills the screen */
+.ncd-final { display: grid; place-items: center; transition-duration: .01s; }
+.ncd-final > * { grid-area: 1 / 1; }
+.ncd-final .ncd-num { font-size: min(125vw, 98vh); letter-spacing: 0; line-height: 1; will-change: transform, opacity; }
+.ncd-final .ncd-num.wide { font-size: min(72vw, 98vh); letter-spacing: -.05em; }
+.ncd-wave { width: 100vmin; height: 100vmin; border: 1px solid var(--gold); border-radius: 50%; }
+
+.ncd:not([data-stage="hour"]):not([data-stage="ten"]) .ncd-clock,
+.ncd:not([data-stage="minute"]) .ncd-minute,
+.ncd:not([data-stage="final"]) .ncd-final { opacity: 0; visibility: hidden; }
+.ncd[data-stage="final"] .ncd-minute { transition-duration: .01s; }
