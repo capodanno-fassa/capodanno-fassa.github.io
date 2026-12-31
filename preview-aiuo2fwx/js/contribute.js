@@ -6,6 +6,7 @@
 const CONTRIBUTIONS = [
   { name: "Sara", en: "Decorations", it: "Decorazioni", eur: 50 },
   { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: 60 },
+  { name: "Lorenzo", en: "Food and drinks", it: "Cibo e bevande", eur: 220 },
 ];
 
 const PAYPAL = "https://paypal.me/lorenzotomaselli";
