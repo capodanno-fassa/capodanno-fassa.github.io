@@ -1,0 +1,27 @@
+/* NYE · Val di Fassa: which parts are on screen in each phase of the night (js/night.js) */
+
+html:not([data-night="countdown"]) #nightCountdown,
+html:not([data-night="midnight"]) #nightMidnight,
+html:not([data-night="after"]) #nightThanks { display: none !important; }
+
+/* ---------- last hour and midnight: one full screen, nothing else ---------- */
+.night { position: fixed; inset: 0; z-index: 40; height: 100vh; height: 100dvh; overflow: hidden; background: #000; color: var(--white); }
+html:is([data-night="countdown"], [data-night="midnight"]),
+html:is([data-night="countdown"], [data-night="midnight"]) body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html:is([data-night="countdown"], [data-night="midnight"]) :is(.hero, main, .footer, .snow-bg, .brand, .nav-links, .nav-toggle) { display: none; }
+html:is([data-night="countdown"], [data-night="midnight"]) .nav { justify-content: flex-end; background: none; backdrop-filter: none; border: 0; padding: 22px var(--pad); pointer-events: none; }
+html:is([data-night="countdown"], [data-night="midnight"]) .nav-right { pointer-events: auto; }
+
+/* ---------- after: thank-you page, then contributions, beds and gallery ---------- */
+html[data-night="after"] :is(.hero, #intro, #residence, #evening, #valley, #location, #weather, #dress) { display: none; }
+html[data-night="after"] #contribute { padding-top: clamp(80px, 10vw, 140px); }
+html[data-night="after"] #gallery { scroll-margin-top: 80px; }
+
+/* Page already open when the phase began: ease in. Midnight itself is instant */
+.night-live[data-night="countdown"] #nightCountdown,
+.night-live[data-night="after"] :is(.nav, main, .footer) { animation: night-in 1.6s ease both; }
+@keyframes night-in { from { opacity: 0; } }
+
+/* Plain version, if a page's own script fails */
+.night-plain { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; padding: 0 var(--pad); text-align: center; }
+.night-plain h1 { font-weight: 200; font-size: clamp(3rem, 16vw, 11rem); line-height: 1.05; font-variant-numeric: tabular-nums; }
