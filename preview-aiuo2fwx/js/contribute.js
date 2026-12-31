@@ -16,7 +16,7 @@ const STOPS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 6
   120, 140, 160, 180, 200, 250, 300, 350, 400, 450, 500];
 
 (function contribute() {
-  const list = $("contribList"), range = $("payRange"), amount = $("payAmount"), btn = $("payBtn");
+  const list = $("contribList"), total = $("contribTotal"), range = $("payRange"), amount = $("payAmount"), btn = $("payBtn");
 
   // Whole euros stay short (60); cents get two digits, with a comma in Italian
   const money = eur => {
@@ -27,6 +27,10 @@ const STOPS = [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 35, 40, 45, 50, 6
   function renderList() {
     const rows = [...CONTRIBUTIONS].sort((a, b) => (b.eur ?? -1) - (a.eur ?? -1));
     list.hidden = !rows.length;
+    // Sum in cents, so amounts like 48.86 add up exactly
+    const sum = rows.reduce((t, c) => t + Math.round((c.eur ?? 0) * 100), 0) / 100;
+    total.hidden = !sum;
+    total.querySelector(".eur").textContent = money(sum);
     list.replaceChildren(...rows.map(c => {
       const li = document.createElement("li");
       const cell = (cls, text) => {
