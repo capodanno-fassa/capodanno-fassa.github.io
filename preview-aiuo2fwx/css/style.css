@@ -339,3 +339,106 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
 .wx-main .wx-icon svg { stroke: var(--gold); stroke-width: 1.1; }
 .wx-main .wx-temp { font-size: clamp(2.3rem, 6.5vw, 4.4rem); }
 .wx-main .wx-date { color: var(--gold); }
+
+/* ---------- beds: floor plan with name tags (js/beds.js) ---------- */
+.beds { scroll-margin-top: 90px; padding: 0 var(--pad) clamp(80px, 10vw, 140px); max-width: 1444px; margin: 0 auto; }
+.beds .lede { max-width: 58ch; }
+.bed-plan { display: flex; align-items: flex-start; gap: clamp(24px, 3vw, 48px); }
+.floor { flex: 1 1 0; min-width: 0; }
+.floor h3 { font-size: .72rem; color: var(--muted); margin-bottom: 44px; }
+.floor-plan { position: relative; }
+.floor-plan svg { display: block; width: 100%; height: auto; overflow: visible; }
+.floor-plan polygon, .floor-plan polyline { stroke-linejoin: round; stroke-linecap: round; }
+.floor-plan polyline { fill: none; }
+.p-floor { fill: var(--panel); } .p-room { fill: #2b2720; } .p-bath { fill: #22262d; }
+.p-void { stroke: #6b6d74; stroke-width: 2; stroke-dasharray: 10 8; }
+.p-item { fill: #24262b; stroke: #6b6d74; stroke-width: 2; }
+.p-stair { fill: #1d1f23; stroke: #55575e; stroke-width: 2; }
+.p-step { stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 4 9; }
+.p-wall { fill: none; stroke: var(--white); stroke-width: 7; }
+.p-line { stroke: var(--white); stroke-width: 5; }
+.p-door { stroke: var(--gold); stroke-width: 11; }
+.floor-plan text { fill: var(--white); font: 500 25px var(--sans); letter-spacing: .06em; text-anchor: middle; }
+.floor-plan text.small { fill: var(--muted); font-size: 21px; font-weight: 400; letter-spacing: 0; }
+.p-place { cursor: pointer; }
+.p-place .p-bed { fill: var(--gold); stroke: var(--black); stroke-width: 2; }
+.p-place .p-pillow { fill: var(--white); stroke: var(--black); stroke-width: 1.5; }
+.p-place.todo .p-bed { fill: rgba(217,195,154,.07); stroke: var(--gold); stroke-width: 3.5; stroke-dasharray: 2 9; }
+.p-place.todo .p-pillow { fill: none; stroke: var(--gold); stroke-width: 2; stroke-dasharray: 2 6; }
+.p-place.couch .p-bed { fill: #3a3831; stroke: var(--gold); }
+
+.bed-tag {
+  position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 8px 11px; border: 1px solid var(--gold); border-radius: 3px; cursor: pointer; white-space: nowrap;
+  background: rgba(0,0,0,.86); color: var(--white); box-shadow: 0 8px 28px rgba(0,0,0,.6);
+  font: 500 .74rem/1.2 var(--sans); --at: translate(-50%, -50%); transform: var(--at);
+}
+.bed-tag.up { --at: translate(-50%, calc(-100% - 6px)); transform-origin: 50% 100%; }
+.bed-tag.down { --at: translate(-50%, 6px); transform-origin: 50% 0; }
+.bed-tag.is-free { border-style: dashed; }
+.bed-tag .open { color: var(--gold); font-weight: 600; }
+.bed-tag .note { color: var(--muted); font-size: .62rem; font-weight: 400; }
+.bed-tag:focus-visible { outline: 1px solid var(--white); outline-offset: 3px; }
+
+/* entrance: walls draw, beds light up, tags pop */
+.p-wall, .p-line, .p-door { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s var(--ease); }
+.p-floor, .p-room, .p-bath, .p-void, .p-item, .p-stair, .p-step, .floor-plan text { opacity: 0; transition: opacity 1s var(--ease) .7s; }
+.p-place { opacity: 0; transition: opacity .7s var(--ease) 1.1s; }
+.floor.in .p-wall, .floor.in .p-line, .floor.in .p-door { stroke-dashoffset: 0; }
+.floor.in svg * { opacity: 1; }
+.bed-tag { opacity: 0; transform: var(--at) scale(.3); transition: opacity .35s, transform .7s cubic-bezier(.2, 1.7, .4, 1), background .3s, color .3s; transition-delay: calc(1.3s + var(--i) * .22s), calc(1.3s + var(--i) * .22s), 0s, 0s; }
+.floor.in .bed-tag { opacity: 1; transform: var(--at); }
+
+/* one place picked */
+.beds.picking .floor.in .bed-tag:not(.on), .beds.picking .floor.in .p-place:not(.on) { opacity: .25; transition-delay: 0s; transition-duration: .3s; }
+.beds.picking .floor.in .on { transition-delay: 0s; transition-duration: .3s; }
+.floor.in .bed-tag.on { background: var(--gold); color: var(--black); z-index: 3; transform: var(--at) scale(1.08); }
+.bed-tag.on .open, .bed-tag.on .note { color: var(--black); }
+
+.bed-free { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-top: clamp(60px, 7vw, 90px); padding-bottom: 24px; }
+.bed-free[hidden] { display: none; }
+.bed-free span:first-child { font-weight: 500; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; }
+.bed-free .num { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 200; line-height: 1; color: var(--gold); white-space: nowrap; }
+.bed-list { list-style: none; border-top: 1px solid var(--line); }
+.bed-list li { display: grid; grid-template-columns: 160px 1fr auto; gap: 4px 20px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: opacity .3s; }
+.beds.picking .bed-list li:not(.on) { opacity: .35; }
+.bed-list .who { font-weight: 500; font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; }
+.bed-list .what { color: var(--muted); }
+.bed-list .guests.open { color: var(--gold); }
+@media (max-width: 900px) {
+  .bed-plan { flex-direction: column; gap: 70px; }
+  .floor { width: 100%; max-width: 560px; margin: 0 auto; flex: none; }
+  .floor-plan text { font-size: 30px; }
+  .floor-plan text.small { font-size: 26px; }
+  .bed-list li { grid-template-columns: 1fr auto; }
+  .bed-list .what { grid-column: 1 / -1; grid-row: 2; }
+}
+/* System animations off: nothing moves, the tags still fade in one by one */
+@media (prefers-reduced-motion: reduce) {
+  .p-wall, .p-line, .p-door { stroke-dashoffset: 0; transition: none; }
+  .bed-tag { transform: var(--at); }
+  .floor.in .bed-tag.on { transform: var(--at); }
+}
+
+/* reserve a place */
+.beds .lede[hidden], .bed-dialog form[hidden] { display: none; }
+.bed-dialog { margin: auto; width: min(440px, calc(100vw - 32px)); padding: 34px 30px 30px; background: var(--panel); color: var(--white); border: 1px solid var(--gold); border-radius: 4px; box-shadow: 0 30px 90px #000; }
+.bed-dialog[open] { animation: bed-pop .5s cubic-bezier(.2, 1.4, .4, 1); }
+.bed-dialog::backdrop { background: rgba(0,0,0,.72); backdrop-filter: blur(6px); }
+@keyframes bed-pop { from { opacity: 0; transform: translateY(24px) scale(.92); } }
+.bed-dialog .eyebrow { font-size: .62rem; letter-spacing: .2em; padding-right: 34px; }
+.bed-dialog h2 { font-size: 2.4rem; margin: 10px 0 6px; }
+.bed-who { color: var(--muted); margin-bottom: 26px; }
+.bed-close { position: absolute; right: 12px; top: 10px; width: 44px; height: 44px; background: none; border: 0; color: var(--muted); font: 200 1.9rem/1 var(--sans); cursor: pointer; }
+.bed-dialog label { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.bed-dialog input { width: 100%; height: 52px; margin: 6px 0 22px; background: none; color: var(--white); border: 0; border-bottom: 1px solid var(--muted); border-radius: 0; font: 300 1.4rem var(--sans); outline: none; }
+.bed-dialog input:focus { border-color: var(--gold); }
+.bed-dialog .btn { width: 100%; cursor: pointer; font-family: var(--sans); }
+.bed-dialog.busy .btn { opacity: .5; }
+.bed-hint { margin-top: 14px; font-size: .8rem; color: var(--muted); }
+.bed-msg { margin-top: 14px; color: var(--gold); }
+.bed-msg:empty { display: none; }
+.bed-msg.bad { color: #f0a08c; }
+.bed-mine p { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.bed-mine button { height: 44px; padding: 0 4px; background: none; border: 0; color: var(--muted); font: 400 .9rem var(--sans); text-decoration: underline; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .bed-dialog[open] { animation: none; } }
