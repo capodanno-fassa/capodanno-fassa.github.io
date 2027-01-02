@@ -5,7 +5,7 @@
 // Public repo: first names only.
 const CONTRIBUTIONS = [
   { name: "Sara", en: "Decorations", it: "Decorazioni", eur: 50 },
-  { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: 75 },
+  { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: 70 },
   { name: "Lorenzo", en: "Food and drinks", it: "Cibo e bevande", eur: 255 },
   { name: "Jasmine", en: "Plates and kitchenware", it: "Piatti e utensili da cucina", eur: 36 },
   { name: "Nicole", en: "Groceries", it: "Spesa", eur: 15 },
