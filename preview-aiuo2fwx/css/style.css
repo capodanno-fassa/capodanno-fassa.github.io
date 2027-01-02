@@ -296,6 +296,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 300; }
 .contrib-list .what { color: var(--muted); }
 .contrib-list .eur { font-size: 1.5rem; font-weight: 200; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .contrib-list li:first-child:not(.soon) .eur { color: var(--gold); }
+.contribute .contrib-note { margin: 0 0 24px; }
 .contrib-list .soon .eur { font-size: .9rem; color: var(--muted); }
 .pay { display: grid; grid-template-columns: 15rem 1fr auto; align-items: center; gap: 28px 44px; }
 .pay-amount { font-size: clamp(3rem, 7vw, 5rem); font-weight: 200; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }

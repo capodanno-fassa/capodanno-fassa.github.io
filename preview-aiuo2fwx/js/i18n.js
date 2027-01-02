@@ -95,7 +95,9 @@ const IT = {
   "pay.eyebrow": "05 · Contributi",
   "pay.title": "La parte di ognuno",
   "pay.lede": "Cibo, bevande e decorazioni sono uno sforzo comune. Se vi sembra di aver messo poco, potete aggiungere qui la vostra parte. È una divisione delle spese, non un biglietto.",
-  "pay.total": "Totale finora",
+  "pay.total": "Spese totali",
+  "pay.given": "Dati a Lorenzo",
+  "pay.settle": "Le spese sono divise in parti uguali. Con questi pagamenti siamo tutti pari:",
   "pay.soon": "In arrivo",
   "pay.btn": "Paga con PayPal",
 
