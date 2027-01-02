@@ -8,7 +8,7 @@ const CONTRIBUTIONS = [
   { name: "Damiano", en: "Fireworks", it: "Fuochi d'artificio", eur: 70 },
   { name: "Lorenzo", en: "Food and drinks", it: "Cibo e bevande", eur: 255 },
   { name: "Jasmine", en: "Plates and kitchenware", it: "Piatti e utensili da cucina", eur: 36 },
-  { name: "Nicole", en: "Groceries", it: "Spesa", eur: 15 },
+  { name: "Nicole", en: "Groceries", it: "Spesa", eur: 13 },
 ];
 
 // Money handed to Lorenzo. It pays him back for the costs above, so it is not an extra cost.
